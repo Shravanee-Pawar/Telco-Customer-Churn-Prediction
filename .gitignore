@@ -1,0 +1,12 @@
+venv/
+.venv/
+.env
+_pycache_/
+*.py[cod]
+.ipynb_checkpoints/
+data/raw/*.csv
+models/*.joblib
+models/*.pkl
+.DS_Store
+Thumbs.db
+.vscode/
