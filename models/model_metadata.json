@@ -1,0 +1,108 @@
+{
+  "model_name": "Telco churn tuned Logistic Regression",
+  "model_version": "1.0.0",
+  "model_date": "2026-12-24",
+  "framework": "scikit-learn",
+  "target_column": "Churn",
+  "target_mapping": {
+    "negative_class": "No",
+    "positive_class": "Yes",
+    "negative_value": 0,
+    "positive_value": 1
+  },
+  "excluded_features": [
+    "customerID",
+    "Churn"
+  ],
+  "feature_names": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "numerical_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "split": {
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "test_fraction": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "selected_threshold": 0.5400000000000001,
+  "risk_bands": {
+    "low_upper_bound": 0.35,
+    "high_lower_bound": 0.54,
+    "rule": "Low: probability < 0.35; Medium: 0.35 <= probability < 0.54; High: probability >= 0.54."
+  },
+  "classifier_parameters": {
+    "alpha": 3.0,
+    "l1_ratio": 1.0,
+    "class_weight": "balanced",
+    "solver": "saga",
+    "max_iter": 3000,
+    "random_state": 42
+  },
+  "measured_evaluation": {
+    "accuracy": 0.7530163236337828,
+    "precision": 0.5239852398523985,
+    "recall": 0.7593582887700535,
+    "f1": 0.6200873362445415,
+    "roc_auc": 0.8417318969748637,
+    "true_negative": 777,
+    "false_positive": 258,
+    "false_negative": 90,
+    "true_positive": 284,
+    "test_rows": 1409
+  },
+  "previous_saved_evaluation": {
+    "threshold": 0.5400000000000001,
+    "accuracy": 0.7501774308019872,
+    "precision": 0.5201465201465202,
+    "recall": 0.7593582887700535,
+    "f1": 0.6173913043478261,
+    "roc_auc": 0.8410602185538246,
+    "true_negative": 773,
+    "false_positive": 262,
+    "false_negative": 90,
+    "true_positive": 284
+  },
+  "test_used_only_after_training": true,
+  "smote_used": false
+}

@@ -1,0 +1,92 @@
+{
+  "target_column": "Churn",
+  "positive_class": "1 = Yes",
+  "negative_class": "0 = No",
+  "train_rows": 5634,
+  "test_rows": 1409,
+  "test_fraction": 0.2,
+  "random_state": 42,
+  "feature_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "numerical_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "transformed_feature_count": 46,
+  "target_counts": {
+    "No": 5174,
+    "Yes": 1869
+  },
+  "train_counts": {
+    "0=No": 4139,
+    "1=Yes": 1495
+  },
+  "test_counts": {
+    "0=No": 1035,
+    "1=Yes": 374
+  },
+  "imbalance_ratio": 2.7683253076511503,
+  "recommend_class_weight": true,
+  "recommendation": "Use class_weight='balanced' in a compatible classifier and compare it with the unweighted version; do not apply SMOTE automatically.",
+  "imputation_medians": {
+    "tenure": 29.0,
+    "MonthlyCharges": 70.5,
+    "TotalCharges": 1398.125
+  },
+  "imputation_modes": {
+    "gender": "Male",
+    "SeniorCitizen": "0",
+    "Partner": "No",
+    "Dependents": "No",
+    "PhoneService": "Yes",
+    "MultipleLines": "No",
+    "InternetService": "Fiber optic",
+    "OnlineSecurity": "No",
+    "OnlineBackup": "No",
+    "DeviceProtection": "No",
+    "TechSupport": "No",
+    "StreamingTV": "No",
+    "StreamingMovies": "No",
+    "Contract": "Month-to-month",
+    "PaperlessBilling": "Yes",
+    "PaymentMethod": "Electronic check"
+  }
+}
