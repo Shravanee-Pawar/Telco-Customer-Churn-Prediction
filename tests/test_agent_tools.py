@@ -44,6 +44,14 @@ class AgentToolTests(unittest.TestCase):
         customer = validate_customer_tool(valid_customer())
         self.assertIsInstance(customer, CustomerInput)
 
+        integer_charges = valid_customer()
+        integer_charges["MonthlyCharges"] = 70
+        integer_charges["TotalCharges"] = 845
+        self.assertIsInstance(
+            validate_customer_tool(integer_charges),
+            CustomerInput,
+        )
+
         invalid = valid_customer()
         invalid["InternetService"] = "Satellite"
         with self.assertRaises(ToolExecutionError) as context:

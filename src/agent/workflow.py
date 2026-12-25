@@ -14,6 +14,7 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 
 from src.agent.approval import ApprovalDecision, validate_approval_decision
 from src.agent.llm import (
+    DisabledProvider,
     LLMProvider,
     LLMProviderError,
     build_llm_provider_from_env,
@@ -379,7 +380,12 @@ def _rule_based_fallback(state: AgentState) -> LLMFormattedRecommendation:
 
 
 def build_formatting_node(llm_provider: LLMProvider | None):
-    provider = llm_provider or build_llm_provider_from_env()
+    provider = llm_provider
+    if provider is None:
+        try:
+            provider = build_llm_provider_from_env()
+        except LLMProviderError as error:
+            provider = DisabledProvider(reason=f"{error.code}: {error.message}")
 
     def llm_format_node(state: AgentState) -> dict:
         try:

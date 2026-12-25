@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from src.agent.llm import (
     DisabledProvider,
+    LLMProviderError,
     OpenAIProvider,
     OpenAIProviderConfig,
     build_llm_provider_from_env,
@@ -17,6 +18,21 @@ class AgentLLMTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             provider = build_llm_provider_from_env()
         self.assertIsInstance(provider, DisabledProvider)
+
+    def test_invalid_timeout_configuration_is_rejected(self):
+        with patch.dict(
+            os.environ,
+            {
+                "AGENT_LLM_ENABLED": "true",
+                "AGENT_LLM_PROVIDER": "openai",
+                "OPENAI_API_KEY": "test-key",
+                "AGENT_LLM_TIMEOUT_SECONDS": "not-a-number",
+            },
+            clear=True,
+        ):
+            with self.assertRaises(LLMProviderError) as context:
+                build_llm_provider_from_env()
+        self.assertEqual(context.exception.code, "invalid_configuration")
 
     def test_openai_structured_formatting_normalizes_source(self):
         provider = OpenAIProvider(

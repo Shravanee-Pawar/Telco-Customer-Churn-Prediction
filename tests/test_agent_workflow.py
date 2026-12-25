@@ -1,4 +1,6 @@
 import unittest
+import os
+from unittest.mock import patch
 
 from langgraph.types import Command
 
@@ -55,6 +57,30 @@ def low_risk_customer() -> dict:
 
 
 class AgentWorkflowTests(unittest.TestCase):
+    def test_invalid_llm_configuration_uses_rule_based_fallback(self):
+        with patch.dict(
+            os.environ,
+            {
+                "AGENT_LLM_ENABLED": "true",
+                "AGENT_LLM_PROVIDER": "openai",
+                "OPENAI_API_KEY": "test-key",
+                "AGENT_LLM_TIMEOUT_SECONDS": "not-a-number",
+            },
+            clear=True,
+        ):
+            workflow = build_workflow()
+        result = workflow.invoke(
+            {
+                "request_id": "invalid-config-test",
+                "raw_customer": high_risk_customer(),
+            },
+            config={"configurable": {"thread_id": "invalid-config-test"}},
+        )
+        self.assertEqual(
+            result["llm_formatting"].source,
+            "rule_based_fallback",
+        )
+
     def test_workflow_marks_provider_unavailable_as_rule_based_fallback(self):
         workflow = build_workflow(llm_provider=DisabledProvider())
         record = high_risk_customer()

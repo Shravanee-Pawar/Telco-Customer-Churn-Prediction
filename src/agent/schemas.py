@@ -26,8 +26,8 @@ class CustomerInput(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     tenure: StrictInt = Field(ge=0, le=72)
-    MonthlyCharges: StrictFloat = Field(ge=0)
-    TotalCharges: StrictFloat = Field(ge=0)
+    MonthlyCharges: StrictInt | StrictFloat = Field(ge=0)
+    TotalCharges: StrictInt | StrictFloat = Field(ge=0)
     gender: Gender
     SeniorCitizen: StrictInt = Field(ge=0, le=1)
     Partner: YesNo
